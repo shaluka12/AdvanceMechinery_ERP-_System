@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advance Machinery | Industrial Garage ERP</title>
+    <meta name="description"
+        content="Professional garage management system for Advance Machinery. Track jobs, employee performance, and daily expenses.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-tools"></i>
+                    <span>ADVANCE <span>MACHINERY</span></span>
+                </div>
+                <button id="close-sidebar" class="mobile-only btn-icon">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-view="dashboard">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-view="register-job">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Register New Job</span>
+                </button>
+                <button class="nav-item" data-view="daily-details">
+                    <i class="fas fa-edit"></i>
+                    <span>Daily Work Entry</span>
+                </button>
+                <button class="nav-item" data-view="attendance">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Attendance</span>
+                </button>
+                <button class="nav-item" data-view="finance">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <span>Finance</span>
+                </button>
+                <button class="nav-item" data-view="reports">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Performance Reports</span>
+                </button>
+                <button class="nav-item" data-view="employees">
+                    <i class="fas fa-users"></i>
+                    <span>Employees</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">AM</div>
+                    <div class="info">
+                        <p class="name">Admin Panel</p>
+                        <p class="status">Online</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button id="menu-toggle" class="mobile-only btn-icon">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="page-title">
+                        <h1 id="view-title">Dashboard</h1>
+                        <p id="view-subtitle">Overview of garage operations and performance.</p>
+                    </div>
+                </div>
+                <div class="top-bar-actions">
+                    <button id="theme-toggle" class="theme-toggle" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="current-date" id="display-date">February 25, 2026</div>
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-body" id="app-view">
+                <!-- Views will be injected here by app.js -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-container" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Job Registration</h3>
+                <button id="close-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="modal-content">
+                <!-- Modal content -->
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>
